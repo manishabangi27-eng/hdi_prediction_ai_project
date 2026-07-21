@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDI Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Human Development Index Prediction</h1>
+            <p>AI-powered HDI classification using a Decision Tree Classifier</p>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2>Enter Development Indicators</h2>
+                <form method="POST">
+                    <div class="grid">
+                        <div class="field">
+                            <label for="life_expectancy">Life Expectancy (years)</label>
+                            <input type="number" step="0.1" min="0" name="life_expectancy"
+                                   value="{{ values.get('life_expectancy', '') }}" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="mean_years_schooling">Mean Years of Schooling</label>
+                            <input type="number" step="0.1" min="0" name="mean_years_schooling"
+                                   value="{{ values.get('mean_years_schooling', '') }}" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="expected_years_schooling">Expected Years of Schooling</label>
+                            <input type="number" step="0.1" min="0" name="expected_years_schooling"
+                                   value="{{ values.get('expected_years_schooling', '') }}" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="gni_per_capita">GNI per Capita (PPP)</label>
+                            <input type="number" step="1" min="0" name="gni_per_capita"
+                                   value="{{ values.get('gni_per_capita', '') }}" required>
+                        </div>
+                    </div>
+
+                    <button type="submit">Predict HDI Category</button>
+                </form>
+            </section>
+
+            {% if prediction %}
+            <section class="result">
+                <h2>Prediction Result</h2>
+                <div class="prediction">{{ prediction }}</div>
+                <p>{{ description }}</p>
+            </section>
+            {% endif %}
+
+            <section class="info">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div>
+                        <strong>1. Input</strong>
+                        <p>Enter health, education, and income indicators.</p>
+                    </div>
+                    <div>
+                        <strong>2. AI Model</strong>
+                        <p>The Decision Tree analyzes the input values.</p>
+                    </div>
+                    <div>
+                        <strong>3. Prediction</strong>
+                        <p>The system predicts Very High, High, Medium, or Low development.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>AI/ML Project — Human Development Index Prediction System</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

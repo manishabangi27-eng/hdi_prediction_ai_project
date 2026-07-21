@@ -1,0 +1,4 @@
+Project: Human Development Index (HDI) Prediction System
+Model: Decision Tree Classifier
+Demo validation accuracy on included sample dataset: 80.00%
+Note: Dataset is synthetic and intended for educational demonstration.
